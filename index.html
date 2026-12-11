@@ -543,8 +543,8 @@ td .s{white-space:normal}
   <h2>Add a trip and watch your footprint update</h2>
   <ol class="chain">
    <li><a href="#trips" data-go="trips:trip"><span class="m">Trip</span><span class="f">3 cities</span><span class="d">12 – 22 May</span></a></li>
-   <li><a href="#days" data-go="days:sch"><span class="m">Days</span><span class="f">72 / 90</span><span class="d">Schengen</span></a></li>
-   <li><a href="#trips" data-go="trips:trip:tfoot"><span class="m">Spend</span><span class="f" id="bandSpend">£1,044</span><span class="d">Your spend</span></a></li>
+   <li><a href="#days" data-go="days:sch"><span class="m">Days</span><span class="f">51 / 90</span><span class="d">Schengen</span></a></li>
+   <li><a href="#trips" data-go="trips:trip:tfoot"><span class="m">Spend</span><span class="f" id="bandSpend">£873</span><span class="d">Your spend</span></a></li>
    <li><a href="#due" data-go="due:docs"><span class="m">Documents</span><span class="f">4 documents</span><span class="d">Key dates</span></a></li>
   </ol>
  </section>
@@ -747,24 +747,24 @@ const head=cols=>'<tr>'+cols.map(([t,c],i)=>`<th class="${c||''}"${W[cols.length
 /* data */
 const TRIP={name:'Lisbon, Porto & Madrid',when:'12 – 22 May 2027 · 10 nights',items:[
  ['London → Lisbon','Flight · TAP · 12 May, 07:40',['M','J'],296],
- ['Alfama apartment, Lisbon','Hotel · 12 – 15 May · 3 nights',['M','J','g1'],720],
+ ['Alfama apartment, Lisbon','Hotel · 12 – 15 May · 3 nights',['M','J','g1','g2'],720],
  ['Lisbon → Porto','Train · 15 May, 09:14 · tickets shared',['M','J','g1'],78],
- ['Ribeira guesthouse, Porto','Hotel · 15 – 18 May · 3 nights',['M','J','g1'],540],
+ ['Ribeira guesthouse, Porto','Hotel · 15 – 18 May · 3 nights',['M','J','g1','g2'],540],
  ['Porto → Madrid','Flight · Iberia · 18 May, 11:40',['M','J'],164],
- ['Malasaña apartment, Madrid','Hotel · 18 – 22 May · 4 nights · +1 joins',['M','J','g2'],600],
- ['Dinner in La Latina','Booking · 20 May, 21:00',['M','J','g2'],186],
+ ['Malasaña apartment, Madrid','Hotel · 18 – 22 May · 4 nights',['M','J','g1','g2'],600],
+ ['Dinner in La Latina','Booking · 20 May, 21:00',['M','J','g1','g2'],184],
  ['Madrid → London','Flight · Iberia · 22 May, 18:05',['M','J'],212]]};
 const share=()=>TRIP.items.reduce((p,[, ,w,c])=>p+(w.includes('M')?c/w.length:0),0);
-const PAST=[['Lisbon & Sintra','1 – 15 Feb',['J'],14,1240],['Seville & Granada','6 – 12 Apr',[],6,780],['Singapore','1 – 24 Jul',[],23,2240],['Paris','24 Oct – 1 Nov',['J','g1'],8,960]];
+const PAST=[['London & Edinburgh','2 – 30 Jun',['J'],28,2860],['Lisbon & Sintra','18 Jul – 9 Aug',['J','g1'],22,2140],['Seville & Granada','2 – 9 Sep',[],7,780],['Paris','24 Oct – 1 Nov',['J','g1'],8,960]];
 const AV=w=>{const k=w.filter(x=>x==='M'||x==='J'),n=w.length-k.length;return w.length?`<span class="avs">${k.map(x=>`<i class="av">${x}</i>`).join('')}${n?`<i class="av more">+${n}</i>`:''}</span>`:'<span class="solo">Solo</span>'};
 let CUR='GBP';const cv=(v,c)=>v/RATE[c]*RATE[CUR];
 const FRIENDS={
- cross:{h:[['Where'],['When','r hide-sm'],['Who','r']],r:[['Lisbon','12 – 15 May','1 friend'],['Madrid','18 – 22 May','1 friend'],['Singapore','9 – 15 Aug','2 friends'],['Kyoto','15 – 20 Sep','1 friend']],f:'4 overlaps planned'}};
-const ACC=[['Monzo','Current account · London',4820,'GBP'],['Barclays','Stocks and shares ISA',22400,'GBP'],['Millennium bcp','Current account · Lisbon',11350,'EUR'],['Apartment, Alfama','Valued March 2026',318000,'EUR'],['Mortgage, Alfama','Novo Banco · 3.1% fixed',-187400,'EUR'],['DBS Multiplier','Savings · Singapore',18900,'SGD'],['Amex Platinum','Statement balance',-2310,'GBP']];
-const DAYS={sch:{h:[['Country'],['Days','r'],['','r hide-sm']],r:[['Portugal','Lisbon & Porto',44],['France','Paris',8],['Spain','Seville & Granada',6],['Germany','Berlin, layover',3]],lim:90,lab:'Schengen, last 180 days'},
- res:{h:[['Country'],['Days','r'],['Of 183','r hide-sm']],r:[['Portugal','2026',121],['United Kingdom','Tax year from 6 Apr',96],['Singapore','2026',38],['France','2026',8]],lim:183}};
-const DUE={cards:{h:[['Card'],['Due','r hide-sm'],['Amount','r']],r:[['Amex Platinum','Annual fee','14 Jan',650,'GBP'],['Millennium bcp debit','Card expires','2 Mar',0,'EUR'],['DBS Altitude Visa','Annual fee','19 Apr',196,'SGD'],['Revolut Metal','Renews','30 Jun',155.88,'EUR']]},
- docs:{h:[['Document'],['Due','r hide-sm'],['Amount','r']],r:[['Travel insurance','Annual policy','2 Feb',118,'GBP'],['Residence permit','Portugal · start renewal','31 Mar',0,'EUR'],['Passport','United Kingdom · valid to','Aug 2031',0,'GBP'],['Driving licence','Portugal · valid to','2034',0,'EUR']]}};
+ cross:{h:[['Where'],['When','r hide-sm'],['Who','r']],r:[['Lisbon','12 – 15 May','2 friends'],['Madrid','18 – 22 May','2 friends'],['Singapore','9 – 15 Aug','2 friends'],['Kyoto','15 – 20 Sep','1 friend']],f:'4 overlaps planned'}};
+const ACC=[['Monzo','Current account · London',4820,'GBP'],['Barclays','Stocks and shares ISA',22400,'GBP'],['Amex Platinum','Statement balance',-2310,'GBP'],['N26','Current account · Berlin',6350,'EUR'],['Trade Republic','ETF portfolio',84200,'EUR'],['DBS Multiplier','Savings · Singapore',38900,'SGD'],['Endowus','Investments · Singapore',72500,'SGD']];
+const DAYS={sch:{h:[['Country'],['Days','r'],['','r hide-sm']],r:[['Portugal','Lisbon & Sintra',23],['France','Paris',9],['Spain','Seville & Granada',8]],lim:90,lab:'Schengen, last 180 days'},
+ res:{h:[['Country'],['Days','r'],['Of 183','r hide-sm']],r:[['United Kingdom','Tax year from 6 Apr',96],['Portugal','2026',23],['France','2026',9],['Spain','2026',8]],lim:183}};
+const DUE={cards:{h:[['Card'],['Due','r hide-sm'],['Amount','r']],r:[['Amex Platinum','Annual fee','14 Jan',650,'GBP'],['N26 debit','Card expires','2 Mar',0,'EUR'],['DBS Altitude Visa','Annual fee','19 Apr',196,'SGD'],['Revolut Metal','Renews','30 Jun',155.88,'EUR']]},
+ docs:{h:[['Document'],['Due','r hide-sm'],['Amount','r']],r:[['Travel insurance','Annual policy','2 Feb',118,'GBP'],['Employment Pass','Singapore · start renewal','31 Mar',0,'SGD'],['Passport','United Kingdom · valid to','Aug 2031',0,'GBP'],['Driving licence','United Kingdom · valid to','2034',0,'GBP']]}};
 
 /* renderers: each returns [thead, tbody, tfoot] */
 const R={
@@ -772,7 +772,7 @@ const R={
   if(v==='past'){let tot=0,n=0;const body=PAST.map(([nm,d,w,ni,c])=>{tot+=c;n+=ni;return`<tr><td>${nm}<span class="s num" style="font-size:13px;font-weight:400">${d} · ${ni} nights</span></td><td class="r hide-sm">${AV(w)}</td><td class="r">${N(money(cv(c,'GBP'),CUR))}</td></tr>`}).join('');
    return[head([['Trip'],['With','r hide-sm'],['Your spend','r']]),body,`<tr><td>${PAST.length} trips · ${n} nights</td><td class="hide-sm"></td><td class="r total">${money(cv(tot,'GBP'),CUR)}</td></tr>`]}let tot=0;
   const G=[['Flights','Flight','3 flights · TAP and Iberia'],['Stays','Hotel','Lisbon, Porto, Madrid · 10 nights'],['Train','Train','Lisbon → Porto · tickets shared'],['Dinner','Booking','La Latina · 20 May']];
-  const body=G.map(([n,k,s])=>{const it=TRIP.items.filter(x=>x[1].startsWith(k)),c=it.reduce((p,x)=>p+x[3],0),w=[...new Set(it.flatMap(x=>x[2]))];tot+=c;return`<tr><td>${n}<span class="s">${s}</span><span class="sm-only">${AV(w)}</span></td><td class="r hide-sm">${AV(w)}</td><td class="r">${N(money(cv(c,'GBP'),CUR))}</td></tr>`}).join('');
+  const body=G.map(([n,k,s])=>{const it=TRIP.items.filter(x=>x[1].startsWith(k)),c=it.reduce((p,x)=>p+x[3],0),mine=it.reduce((p,x)=>p+(x[2].includes('M')?x[3]/x[2].length:0),0),w=[...new Set(it.flatMap(x=>x[2]))];tot+=c;return`<tr><td>${n}<span class="s">${s}</span><span class="sm-only">${AV(w)}</span></td><td class="r hide-sm">${AV(w)}</td><td class="r">${N(money(cv(c,'GBP'),CUR))}<span class="s">Yours ${money(cv(mine,'GBP'),CUR)}</span></td></tr>`}).join('');
   return[head([[TRIP.name+'<span class="hide-sm"> · 12 – 22 May</span>'],['For','r hide-sm'],['Cost','r']]),body,
    `<tr><td>Your spend<span class="s">Trip total ${money(cv(tot,'GBP'),CUR)}</span></td><td class="hide-sm"></td><td class="r total">${money(cv(share(),'GBP'),CUR)}</td></tr>`]},
  friends(v){const f=FRIENDS[v];return[head(f.h),f.r.map(([a,b,c])=>`<tr><td>${a}<span class="s sm-only num">${b}</span></td><td class="r hide-sm">${v==='cross'?N(b):b}</td><td class="r">${v==='now'&&c!=='Home'?N(c):c}</td></tr>`).join(''),`<tr><td colspan="3" class="hide-sm">${f.f}</td><td colspan="2" class="sm-cell">${f.f}</td></tr>`]},
@@ -783,7 +783,7 @@ const R={
    a.map(([n,,v])=>`<tr class="leg" data-p="${i}" hidden><td>${n}</td><td class="r hide-sm${v<0?' neg':''}">${sm(money(v,k))}</td><td class="r${v<0?' neg':''}">${sm(money(v/RATE[k]*RATE[c],c))}</td></tr>`).join('')}).join('');
   return[head([['Currency'],['Held','r hide-sm'],['In '+c,'r']]),body,`<tr><td>Net worth</td><td class="hide-sm"></td><td class="r total">${money(t,c)}</td></tr>`]},
  days(v){const d=DAYS[v];let sum=0;const body=d.r.map(([n,s,x])=>{sum+=x;return`<tr><td>${n}<span class="s">${s}</span></td><td class="r">${N(x)}</td><td class="r hide-sm">${N(Math.round(x/d.lim*100)+'%')}</td></tr>`}).join('');
-  const [fl,fv]=v==='sch'?['Used of 90',sum+' / 90']:['Days left before Portugal residency',183-d.r[0][2]];
+  const [fl,fv]=v==='sch'?['Used of 90',sum+' / 90']:['Days left before UK residency',183-d.r[0][2]];
   const foot=`<tr><td>${fl}</td><td class="r total hide-sm" colspan="2">${fv}</td><td class="r total sm-cell">${fv}</td></tr>`;
   return[head([['Country'],['Days','r'],['Of '+d.lim,'r hide-sm']]),body,foot]},
  due(v){const d=DUE[v];let t=0;const body=d.r.map(([n,s,dt,a,c])=>{t+=cv(a,c);return`<tr><td>${n}<span class="s">${s}<span class="sm-inline">${/ to$/.test(s)?' ':' · '}${dt}</span></span></td><td class="r hide-sm">${N(dt)}</td><td class="r">${a?N(money(cv(a,c),CUR)):''}</td></tr>`}).join('');

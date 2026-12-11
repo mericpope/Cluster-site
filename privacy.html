@@ -143,6 +143,7 @@
 
   /* ---- Table of contents ---- */
   .toc {
+    display: block;
     background: rgba(255, 255, 255, 0.66);
     border: 1px solid var(--silver-line);
     border-radius: 18px;
@@ -322,6 +323,15 @@
   }
   @media (max-width: 560px) {
     .tagline { display: none; }
+    .tp-table thead { display: none; }
+    .tp-table, .tp-table tbody, .tp-table tr, .tp-table td { display: block; }
+    .tp-table tr { padding: 16px 0; border-bottom: 1px solid var(--silver-line); }
+    .tp-table tr:last-child { border-bottom: none; }
+    .tp-table td { padding: 0; border: none; }
+    .tp-table td:first-child { padding: 0; }
+    .tp-table td + td::before { display: block; margin-top: 10px; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--emerald); }
+    .tp-table td:nth-child(2)::before { content: "Purpose"; }
+    .tp-table td:nth-child(3)::before { content: "What's shared"; }
   }
 </style>
 </head>
