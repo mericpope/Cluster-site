@@ -383,7 +383,6 @@ footer .f-links {
 footer span:last-child {
     justify-self: end;
 }
-  }
   footer .f-brand {
     font-family: 'Marcellus', serif;
     letter-spacing: 0.16em;
@@ -412,7 +411,89 @@ footer .f-links a:hover { color: var(--emerald); }
     .waitlist { flex-direction: column; }
     .waitlist button { width: 100%; }
     .tagline { display: none; }
+    footer { grid-template-columns: 1fr; justify-items: center; gap: 12px; text-align: center; }
+    footer span:last-child { justify-self: center; }
   }
+
+  /* ---- Statement panels ---- */
+.stmts *{min-width:0}
+.stmts h2,.cta h2{font-family:Marcellus,serif;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.2rem);line-height:1.15;text-wrap:balance;margin-bottom:0}
+/* statement panels */
+.stmts{display:grid;padding-bottom:24px}
+.stmt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start;padding:72px 0;scroll-margin-top:12px}
+.stmt.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.stmt.flip .card{order:-1}
+.stmt+.stmt{border-top:1px solid var(--silver-line)}
+.stmt .copy h2{font-size:clamp(2rem,3.6vw,2.7rem);line-height:1.1;max-width:15ch}
+@media(min-width:901px){.stmt .copy{padding-top:40px}}
+.card{background:rgba(255,255,255,.72);border:1px solid var(--silver-line);border-radius:22px;padding:34px 36px}
+.stmt p{color:var(--ink-soft);margin-top:14px;max-width:40ch}
+.sw{display:inline-flex;border:1px solid var(--silver-line);border-radius:999px;padding:3px;margin-top:22px;background:#fff;flex-wrap:wrap}
+.sw button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--emerald);color:#fff}
+.sw button:focus-visible,a:focus-visible,tr[tabindex]:focus-visible{outline:2px solid var(--emerald);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:16px;table-layout:fixed}
+th{font-weight:500;color:var(--ink-soft);font-size:13px;text-align:left;padding:0 0 10px;border-bottom:1px solid var(--ink)}
+td{padding:13px 0;border-bottom:1px solid var(--silver-line);vertical-align:baseline}
+th.r,td.r{text-align:right;white-space:nowrap;padding-left:14px}
+td .s{display:block;font-size:13px;color:var(--ink-soft)}
+.num{font-family:var(--mono);font-weight:500;white-space:nowrap;font-size:15px}
+td.neg{color:var(--neg)}
+tfoot td{border:0;padding-top:18px;color:var(--ink-soft)}
+.total{font-family:Marcellus,serif;font-size:clamp(28px,3.4vw,38px);color:var(--ink);white-space:nowrap}
+tr.trip{cursor:pointer}
+tr.trip td:first-child::before{content:"+";display:inline-block;width:18px;color:var(--emerald);font-weight:600}
+tr.trip.open td:first-child::before{content:"–"}
+tr.trip td:first-child .s{padding-left:18px}
+tr.leg td{padding:7px 0;font-size:14px;color:var(--ink-soft);border-bottom:1px dotted var(--silver-line)}
+tr.leg td:first-child{padding-left:36px}
+tr.leg:last-of-type td{border-bottom:1px solid var(--silver-line)}
+.flow{background:rgba(255,255,255,.66);border:1px solid var(--silver-line);border-radius:22px;padding:48px}
+.chain{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.chain a{display:grid;gap:2px;color:inherit;text-decoration:none}.chain a:hover .f{color:var(--emerald)}
+.chain li{position:relative;padding:26px 28px 6px 0;display:grid;gap:4px}
+.chain li+li{padding-left:32px;border-left:1px solid var(--silver-line)}
+.chain li+li::before{content:"→";position:absolute;left:-9px;top:50%;transform:translateY(-50%);background:#fbfbf9;color:var(--emerald);font-size:15px;line-height:1;padding:2px 0}
+.card,tfoot td{transition:box-shadow .5s,background-color .5s}
+.card.hl{box-shadow:0 0 0 2px var(--emerald-bright)}
+tfoot.hl td{background:rgba(21,154,111,.08)}
+.chain .m{font-size:13px;font-weight:600;color:var(--emerald)}
+.chain .f{font-family:Marcellus,serif;font-size:clamp(28px,3.2vw,38px);line-height:1.1;white-space:nowrap}
+.chain .d{font-family:var(--mono);font-size:13px;color:var(--ink-soft)}
+@media(max-width:900px){.flow{padding:32px 28px}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.chain li:nth-child(3){padding-left:0;border-left:0}.chain li:nth-child(3)::before{display:none}.chain li:nth-child(n+3){border-top:1px solid var(--silver-line);margin-top:14px}}
+@media(max-width:560px){.flow{padding:26px 18px;border-radius:18px}}
+th.trip-h{border:0;padding:0 0 18px;font:400 24px/1.2 Marcellus,serif;color:var(--ink)}
+th.trip-h .num{display:block;font-size:13px;color:var(--ink-soft);margin-top:4px}
+.sm-only{display:none}
+.sm-cell{display:none}
+.sm-inline{display:none}
+.avs{display:inline-flex;vertical-align:middle}
+.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--emerald);background:#fff;color:var(--emerald);font:600 11px/1 Figtree,sans-serif;font-style:normal}
+.av+.av{margin-left:-6px}
+.av.more{border-color:var(--silver);color:var(--ink-soft);font:500 11px/1 Figtree,sans-serif}
+.solo{color:var(--ink-soft);font-size:14px}
+.sm-only .avs{margin-top:6px}
+tfoot .s{display:block}
+.cta{text-align:center;padding:72px 0 88px}
+.cta h2{margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--emerald);color:var(--pearl);font-weight:600;text-decoration:none}
+@media(max-width:900px){.stmt,.stmt.flip{grid-template-columns:minmax(0,1fr);gap:28px;padding:56px 0}.stmt.flip .card{order:0}.stmt .copy h2{max-width:none}}
+@media(max-width:560px){.card{padding:22px 18px;border-radius:18px}.stmt{padding:44px 0}.hide-sm{display:none}.sm-only{display:block}tr.leg td:first-child{padding-left:18px}}
+@media(max-width:560px){
+.chain{grid-template-columns:minmax(0,1fr)}
+.chain li,.chain li+li,.chain li:nth-child(3){padding:16px 0;border-left:0;border-top:1px solid var(--silver-line)}
+.chain li:first-child{border-top:0}
+.chain li::before,.chain li+li::before{display:none}
+.chain a{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m f" "d f";column-gap:16px;align-items:center}
+.chain .m{grid-area:m}.chain .d{grid-area:d}.chain .f{grid-area:f;font-size:30px;text-align:right}
+thead th:last-child{width:38%!important}
+.sm-cell{display:table-cell!important}
+.sm-inline{display:inline}
+#days thead th:nth-child(2){width:40%!important}
+#money thead th:last-child{width:46%!important}
+tfoot td.total{white-space:nowrap}
+td .s{white-space:normal}
+}
+
 </style>
 </head>
 <body>
@@ -457,87 +538,36 @@ footer .f-links a:hover { color: var(--emerald); }
   </header>
 </div>
 
-<div class="rule"></div>
-
 <div class="wrap">
-  <section>
-    <div class="section-head reveal">
-      <div class="eyebrow">Six modules, one wheel</div>
-      <h2>Everything scattered across your borders, gathered.</h2>
-      <p>Each module stands alone. Together, they're the full picture of a life lived in more than one country.</p>
-    </div>
-    <div class="modules">
-      <div class="module reveal"><span class="m-tag">Countries</span><h3>Where you've been</h3><p>Log trips and drill into cities. Watch your days-per-jurisdiction, the number your tax residency depends on, count itself.</p></div>
-      <div class="module reveal"><span class="m-tag">Cards</span><h3>Every card, every country</h3><p>Renewal timelines, annual fees, and points balances across issuers that have never heard of each other.</p></div>
-      <div class="module reveal"><span class="m-tag">Accounts</span><h3>Assets &amp; liabilities</h3><p>Bank accounts and balances in any currency, snapshotted over time; with liabilities subtracted, not hidden.</p></div>
-      <div class="module reveal"><span class="m-tag">Wealth</span><h3>Net worth, charted</h3><p>A candlestick view of your total position, converted into whichever currency you think in right now.</p></div>
-      <div class="module reveal"><span class="m-tag">Spend</span><h3>One spending ledger</h3><p>Card and bank spend merged into a single stream, imported by CSV. No bank logins required.</p></div>
-      <div class="module reveal"><span class="m-tag">Documents</span><h3>The paper that follows you</h3><p>Visas, statements, and contracts stored where your finances live, not in a camera roll.</p></div>
-    </div>
-  </section>
-</div>
+<main class="stmts">
+ <section class="flow">
+  <h2>Add a trip and watch your footprint update</h2>
+  <ol class="chain">
+   <li><a href="#trips" data-go="trips:trip"><span class="m">Trip</span><span class="f">3 cities</span><span class="d">12 – 22 May</span></a></li>
+   <li><a href="#days" data-go="days:sch"><span class="m">Days</span><span class="f">72 / 90</span><span class="d">Schengen</span></a></li>
+   <li><a href="#trips" data-go="trips:trip:tfoot"><span class="m">Spend</span><span class="f" id="bandSpend">£1,044</span><span class="d">Your spend</span></a></li>
+   <li><a href="#due" data-go="due:docs"><span class="m">Documents</span><span class="f">4 documents</span><span class="d">Key dates</span></a></li>
+  </ol>
+ </section>
+ <section class="stmt" id="money" data-k="money">
+  <div class="copy"><h2>Understand your wealth across currencies</h2><div class="sw" role="group" aria-label="Show totals in"><button aria-pressed="true" data-v="GBP">GBP</button><button aria-pressed="false" data-v="EUR">EUR</button><button aria-pressed="false" data-v="USD">USD</button><button aria-pressed="false" data-v="SGD">SGD</button></div></div>
+  <div class="card"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+ </section>
+ <section class="stmt flip" id="days" data-k="days">
+  <div class="copy"><h2>Keep count of your days in each country</h2><div class="sw" role="group" aria-label="Days"><button aria-pressed="true" data-v="sch">Schengen</button><button aria-pressed="false" data-v="res">Residency</button></div></div>
+  <div class="card"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+ </section>
+ <section class="stmt" id="due" data-k="due">
+  <div class="copy"><h2>Stay ahead of fees and key dates</h2><div class="sw" role="group" aria-label="Fees and key dates"><button aria-pressed="true" data-v="cards">Cards</button><button aria-pressed="false" data-v="docs">Documents</button></div></div>
+  <div class="card"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+ </section>
+ <section class="stmt flip" id="trips" data-k="trips">
+  <div class="copy"><h2>Plan and track your trips with friends</h2><div class="sw" role="group" aria-label="Trips"><button aria-pressed="true" data-v="trip">Plan</button><button aria-pressed="false" data-v="cross">Overlaps</button><button aria-pressed="false" data-v="past">This year</button></div></div>
+  <div class="card"><table><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+ </section>
+</main>
 
-<div class="rule"></div>
-
-<div class="wrap">
-  <section class="feature">
-    <div class="counter-card reveal">
-      <div class="c-head"><span>Days by jurisdiction</span><span>2026 · projected</span></div>
-      <div class="juris">
-        <div class="j-row"><span class="j-name">United Kingdom</span><span class="j-count"><b>121</b> / 183</span></div>
-        <div class="bar"><i data-w="66"></i></div>
-      </div>
-      <div class="juris gold">
-        <div class="j-row"><span class="j-name">Portugal</span><span class="j-count"><b>190</b> / 183</span></div>
-        <div class="bar warn"><i data-w="100"></i></div>
-      </div>
-      <div class="juris">
-        <div class="j-row"><span class="j-name">Singapore</span><span class="j-count"><b>38</b> / 183</span></div>
-        <div class="bar"><i data-w="21"></i></div>
-      </div>
-    </div>
-    <div class="feature-copy reveal">
-      <div class="eyebrow">The day counter</div>
-      <h2>183 is not just a number.</h2>
-      <p>Tax residency revolves around how many days you spend where, and most expats find out their count after it matters. CLUSTER counts as you travel and projects where you'll land by year end, so the threshold never sneaks up on you.</p>
-      <p>Planning a December trip? See what it does to your count before you book.</p>
-    </div>
-  </section>
-</div>
-
-<div class="rule"></div>
-
-<div class="wrap">
-  <section>
-    <div class="shared-strip reveal">
-      <div>
-        <div class="eyebrow">Shared views</div>
-        <h2>Two passports, one household.</h2>
-        <p>Connect with a partner or family member. Each of you chooses exactly what to share: joint travel on one calendar, overlapping trips blended, everything else private by default.</p>
-      </div>
-      <div class="orbits" aria-hidden="true">
-        <div class="orbit">M</div>
-        <div class="orbit blend">&amp;</div>
-        <div class="orbit">J</div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div class="wrap">
-  <section class="final">
-    <div class="reveal">
-      <h2>Your finances already live in five places.<br>You shouldn't have to.</h2>
-      <p>Join the waitlist and be first aboard.</p>
-      <form class="waitlist" autocomplete="off">
-        <input type="email" required placeholder="you@anywhere.com" aria-label="Email address">
-</select>
-        <input type="text" class="w-custom" placeholder="Tell us what you're looking to solve" aria-label="Custom interest">
-        <button type="submit">Join the waitlist</button>
-      </form>
-      <div class="waitlist-done">You're on the list. See you at launch.</div>
-    </div>
-  </section>
+<div class="cta"><h2>Get early access to Cluster</h2><a class="btn" href="#join">Join the waitlist</a></div>
 
 <footer>
     <span class="f-brand">Cluster</span>
@@ -704,6 +734,84 @@ var result = await client.from('waitlist').insert({ email: email, name: name.tri
       });
     });
   })();
+</script>
+<script>
+// ---- Statement tables and footprint band ----
+{
+/* shared helpers */
+const RATE={GBP:1,EUR:1.19,USD:1.33,SGD:1.72},SYM={GBP:'£',EUR:'€',USD:'$',SGD:'S$'};
+const money=(v,c,dp=0)=>(v<0?'−':'')+SYM[c]+Math.abs(v).toLocaleString('en-GB',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const N=v=>`<span class="num">${v}</span>`;
+const W={3:['','26%','26%'],4:['','24%','14%','22%']};
+const head=cols=>'<tr>'+cols.map(([t,c],i)=>`<th class="${c||''}"${W[cols.length]&&W[cols.length][i]?` style="width:${W[cols.length][i]}"`:''}>${t}</th>`).join('')+'</tr>';
+
+/* data */
+const TRIP={name:'Lisbon, Porto & Madrid',when:'12 – 22 May 2027 · 10 nights',items:[
+ ['London → Lisbon','Flight · TAP · 12 May, 07:40',['M','J'],296],
+ ['Alfama apartment, Lisbon','Hotel · 12 – 15 May · 3 nights',['M','J','g1'],720],
+ ['Lisbon → Porto','Train · 15 May, 09:14 · tickets shared',['M','J','g1'],78],
+ ['Ribeira guesthouse, Porto','Hotel · 15 – 18 May · 3 nights',['M','J','g1'],540],
+ ['Porto → Madrid','Flight · Iberia · 18 May, 11:40',['M','J'],164],
+ ['Malasaña apartment, Madrid','Hotel · 18 – 22 May · 4 nights · +1 joins',['M','J','g2'],600],
+ ['Dinner in La Latina','Booking · 20 May, 21:00',['M','J','g2'],186],
+ ['Madrid → London','Flight · Iberia · 22 May, 18:05',['M','J'],212]]};
+const share=()=>TRIP.items.reduce((p,[, ,w,c])=>p+(w.includes('M')?c/w.length:0),0);
+const PAST=[['Lisbon & Sintra','1 – 15 Feb',['J'],14,1240],['Seville & Granada','6 – 12 Apr',[],6,780],['Singapore','1 – 24 Jul',[],23,2240],['Paris','24 Oct – 1 Nov',['J','g1'],8,960]];
+const AV=w=>{const k=w.filter(x=>x==='M'||x==='J'),n=w.length-k.length;return w.length?`<span class="avs">${k.map(x=>`<i class="av">${x}</i>`).join('')}${n?`<i class="av more">+${n}</i>`:''}</span>`:'<span class="solo">Solo</span>'};
+let CUR='GBP';const cv=(v,c)=>v/RATE[c]*RATE[CUR];
+const FRIENDS={
+ cross:{h:[['Where'],['When','r hide-sm'],['Who','r']],r:[['Lisbon','12 – 15 May','1 friend'],['Madrid','18 – 22 May','1 friend'],['Singapore','9 – 15 Aug','2 friends'],['Kyoto','15 – 20 Sep','1 friend']],f:'4 overlaps planned'}};
+const ACC=[['Monzo','Current account · London',4820,'GBP'],['Barclays','Stocks and shares ISA',22400,'GBP'],['Millennium bcp','Current account · Lisbon',11350,'EUR'],['Apartment, Alfama','Valued March 2026',318000,'EUR'],['Mortgage, Alfama','Novo Banco · 3.1% fixed',-187400,'EUR'],['DBS Multiplier','Savings · Singapore',18900,'SGD'],['Amex Platinum','Statement balance',-2310,'GBP']];
+const DAYS={sch:{h:[['Country'],['Days','r'],['','r hide-sm']],r:[['Portugal','Lisbon & Porto',44],['France','Paris',8],['Spain','Seville & Granada',6],['Germany','Berlin, layover',3]],lim:90,lab:'Schengen, last 180 days'},
+ res:{h:[['Country'],['Days','r'],['Of 183','r hide-sm']],r:[['Portugal','2026',121],['United Kingdom','Tax year from 6 Apr',96],['Singapore','2026',38],['France','2026',8]],lim:183}};
+const DUE={cards:{h:[['Card'],['Due','r hide-sm'],['Amount','r']],r:[['Amex Platinum','Annual fee','14 Jan',650,'GBP'],['Millennium bcp debit','Card expires','2 Mar',0,'EUR'],['DBS Altitude Visa','Annual fee','19 Apr',196,'SGD'],['Revolut Metal','Renews','30 Jun',155.88,'EUR']]},
+ docs:{h:[['Document'],['Due','r hide-sm'],['Amount','r']],r:[['Travel insurance','Annual policy','2 Feb',118,'GBP'],['Residence permit','Portugal · start renewal','31 Mar',0,'EUR'],['Passport','United Kingdom · valid to','Aug 2031',0,'GBP'],['Driving licence','Portugal · valid to','2034',0,'EUR']]}};
+
+/* renderers: each returns [thead, tbody, tfoot] */
+const R={
+ trips(v){if(v==='cross')return R.friends('cross');
+  if(v==='past'){let tot=0,n=0;const body=PAST.map(([nm,d,w,ni,c])=>{tot+=c;n+=ni;return`<tr><td>${nm}<span class="s num" style="font-size:13px;font-weight:400">${d} · ${ni} nights</span></td><td class="r hide-sm">${AV(w)}</td><td class="r">${N(money(cv(c,'GBP'),CUR))}</td></tr>`}).join('');
+   return[head([['Trip'],['With','r hide-sm'],['Your spend','r']]),body,`<tr><td>${PAST.length} trips · ${n} nights</td><td class="hide-sm"></td><td class="r total">${money(cv(tot,'GBP'),CUR)}</td></tr>`]}let tot=0;
+  const G=[['Flights','Flight','3 flights · TAP and Iberia'],['Stays','Hotel','Lisbon, Porto, Madrid · 10 nights'],['Train','Train','Lisbon → Porto · tickets shared'],['Dinner','Booking','La Latina · 20 May']];
+  const body=G.map(([n,k,s])=>{const it=TRIP.items.filter(x=>x[1].startsWith(k)),c=it.reduce((p,x)=>p+x[3],0),w=[...new Set(it.flatMap(x=>x[2]))];tot+=c;return`<tr><td>${n}<span class="s">${s}</span><span class="sm-only">${AV(w)}</span></td><td class="r hide-sm">${AV(w)}</td><td class="r">${N(money(cv(c,'GBP'),CUR))}</td></tr>`}).join('');
+  return[head([[TRIP.name+'<span class="hide-sm"> · 12 – 22 May</span>'],['For','r hide-sm'],['Cost','r']]),body,
+   `<tr><td>Your spend<span class="s">Trip total ${money(cv(tot,'GBP'),CUR)}</span></td><td class="hide-sm"></td><td class="r total">${money(cv(share(),'GBP'),CUR)}</td></tr>`]},
+ friends(v){const f=FRIENDS[v];return[head(f.h),f.r.map(([a,b,c])=>`<tr><td>${a}<span class="s sm-only num">${b}</span></td><td class="r hide-sm">${v==='cross'?N(b):b}</td><td class="r">${v==='now'&&c!=='Home'?N(c):c}</td></tr>`).join(''),`<tr><td colspan="3" class="hide-sm">${f.f}</td><td colspan="2" class="sm-cell">${f.f}</td></tr>`]},
+ money(c){CUR=c;let t=0;const G=[['GBP','Pounds'],['EUR','Euros'],['SGD','Singapore dollars']];
+  const sm=x=>`<span class="num" style="font-size:13px">${x}</span>`;
+  const body=G.map(([k,nm],i)=>{const a=ACC.filter(x=>x[3]===k),s=a.reduce((p,x)=>p+x[2],0),g=s/RATE[k]*RATE[c];t+=g;
+   return`<tr class="trip" tabindex="0" data-i="${i}"><td>${nm}<span class="s">${a.length} account${a.length>1?'s':''}</span></td><td class="r hide-sm">${N(money(s,k))}</td><td class="r">${N(money(g,c))}</td></tr>`+
+   a.map(([n,,v])=>`<tr class="leg" data-p="${i}" hidden><td>${n}</td><td class="r hide-sm${v<0?' neg':''}">${sm(money(v,k))}</td><td class="r${v<0?' neg':''}">${sm(money(v/RATE[k]*RATE[c],c))}</td></tr>`).join('')}).join('');
+  return[head([['Currency'],['Held','r hide-sm'],['In '+c,'r']]),body,`<tr><td>Net worth</td><td class="hide-sm"></td><td class="r total">${money(t,c)}</td></tr>`]},
+ days(v){const d=DAYS[v];let sum=0;const body=d.r.map(([n,s,x])=>{sum+=x;return`<tr><td>${n}<span class="s">${s}</span></td><td class="r">${N(x)}</td><td class="r hide-sm">${N(Math.round(x/d.lim*100)+'%')}</td></tr>`}).join('');
+  const [fl,fv]=v==='sch'?['Used of 90',sum+' / 90']:['Days left before Portugal residency',183-d.r[0][2]];
+  const foot=`<tr><td>${fl}</td><td class="r total hide-sm" colspan="2">${fv}</td><td class="r total sm-cell">${fv}</td></tr>`;
+  return[head([['Country'],['Days','r'],['Of '+d.lim,'r hide-sm']]),body,foot]},
+ due(v){const d=DUE[v];let t=0;const body=d.r.map(([n,s,dt,a,c])=>{t+=cv(a,c);return`<tr><td>${n}<span class="s">${s}<span class="sm-inline">${/ to$/.test(s)?' ':' · '}${dt}</span></span></td><td class="r hide-sm">${N(dt)}</td><td class="r">${a?N(money(cv(a,c),CUR)):''}</td></tr>`}).join('');
+  return[head(d.h),body,`<tr><td colspan="2" class="hide-sm">${v==='cards'?'Fees this year':'Costs this year'}</td><td class="sm-cell">${v==='cards'?'Fees this year':'Costs this year'}</td><td class="r total">${money(t,CUR)}</td></tr>`]}};
+
+const redraws=[];
+const band=()=>{document.getElementById('bandSpend').textContent=money(cv(share(),'GBP'),CUR)};
+document.querySelectorAll('.stmt').forEach(sec=>{
+ const k=sec.dataset.k,tb=sec.querySelector('table'),sw=sec.querySelector('.sw');
+ const open=new Set(k==='trips'?['0']:[]);
+ const apply=()=>tb.querySelectorAll('tr.trip').forEach(r=>{const on=open.has(r.dataset.i);r.classList.toggle('open',on);tb.querySelectorAll(`tr.leg[data-p="${r.dataset.i}"]`).forEach(l=>l.hidden=!on)});
+ const draw=v=>{const[h,b,f]=R[k](v);tb.tHead.innerHTML=h;tb.tBodies[0].innerHTML=b;tb.tFoot.innerHTML=f;apply()};
+ sw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of sw.children)x.setAttribute('aria-pressed',x===b);draw(b.dataset.v);if(k==='money'){redraws.forEach(r=>r());band()}});
+ draw(sw.querySelector('[aria-pressed=true]').dataset.v);
+ if(k!=='money')redraws.push(()=>draw(sw.querySelector('[aria-pressed=true]').dataset.v));
+ const tog=e=>{const r=e.target.closest('tr.trip');if(!r)return;const i=r.dataset.i;open.has(i)?open.delete(i):open.add(i);apply()};
+ tb.addEventListener('click',tog);tb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}});
+});
+band();
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+ const [id,v,part]=a.dataset.go.split(':'),sec=document.getElementById(id);
+ sec.querySelector('.sw [data-v="'+v+'"]').click();
+ const t=part?sec.querySelector(part):sec.querySelector('.card');
+ (part?t:sec).scrollIntoView({behavior:'smooth',block:part?'center':'start'});
+ setTimeout(()=>{t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)},450);
+}));
+}
 </script>
 </body>
 </html>
