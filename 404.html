@@ -34,8 +34,18 @@
   }
   main { text-align: center; max-width: 440px; }
   .brand { font-family: Marcellus, serif; font-size: 1.2rem; letter-spacing: .16em; text-transform: uppercase; color: #1A241F; text-decoration: none; }
-  .code { display: block; margin-top: 56px; font-family: 'IBM Plex Mono', monospace; font-size: .8rem; letter-spacing: .2em; color: #0E6B4F; }
-  h1 { font-family: Marcellus, serif; font-weight: 400; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.15; margin: 14px 0 36px; }
+  .lost { display: block; width: 190px; height: auto; margin: 40px auto 0; overflow: visible; }
+  .lost .sway { transform-origin: 100px 182px; animation: sway 3.2s ease-in-out infinite; }
+  .lost .q { animation: bob 2.4s ease-in-out infinite; }
+  .lost .eyes { transform-origin: 100px 84px; animation: look 6s ease-in-out infinite; }
+  @keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes bob { 0%,100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-6px); opacity: 1; } }
+  @keyframes look { 0%,40%,100% { transform: translateX(0); } 50%,70% { transform: translateX(3px); } 80%,90% { transform: translateX(-3px); } }
+  .lost .rtail { transform-origin: 124px 172px; animation: tail 3s ease-in-out infinite; }
+  @keyframes tail { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @media (prefers-reduced-motion: reduce) { .lost * { animation: none !important; } }
+  .code { display: block; margin-top: 20px; font-family: 'IBM Plex Mono', monospace; font-size: .8rem; letter-spacing: .2em; color: #0E6B4F; }
+  h1 { font-family: Marcellus, serif; font-weight: 400; font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.15; margin: 14px 0 36px; text-wrap: balance; }
   .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px; background: #0E6B4F; color: #FBFBF9; font-weight: 600; text-decoration: none; }
   .btn:hover { background: #159A6F; }
   .btn:focus-visible, .brand:focus-visible { outline: 2px solid #0E6B4F; outline-offset: 3px; }
@@ -44,6 +54,45 @@
 <body>
 <main>
   <a class="brand" href="/">Cluster</a>
+  <svg class="lost rp" viewBox="0 0 200 200" aria-hidden="true">
+    <ellipse cx="100" cy="188" rx="50" ry="6" fill="#0E6B4F" opacity=".09"/>
+    <g class="q"><text x="152" y="38" font-family="Marcellus, serif" font-size="34" fill="#0E6B4F">?</text></g>
+    <g class="sway">
+      <g class="rtail">
+        <path d="M124 172 C166 176 184 146 168 114" fill="none" stroke="#D2743A" stroke-width="28" stroke-linecap="round"/>
+        <path d="M124 172 C166 176 184 146 168 114" fill="none" stroke="#8E3B1C" stroke-width="28" stroke-dasharray="8 11" stroke-dashoffset="4"/>
+      </g>
+      <ellipse cx="85" cy="183" rx="12" ry="6" fill="#2E1E19"/><ellipse cx="115" cy="183" rx="12" ry="6" fill="#2E1E19"/>
+      <ellipse cx="100" cy="150" rx="35" ry="34" fill="#C8662E"/>
+      <ellipse cx="100" cy="158" rx="23" ry="25" fill="#3B2620"/>
+      <path d="M52 74 Q44 30 88 50 Z" fill="#F4EFE8" stroke="#F4EFE8" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M60 68 Q56 42 80 54 Z" fill="#3B2620" stroke="#3B2620" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M148 74 Q156 30 112 50 Z" fill="#F4EFE8" stroke="#F4EFE8" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M140 68 Q144 42 120 54 Z" fill="#3B2620" stroke="#3B2620" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="92" rx="50" ry="41" fill="#D2743A"/>
+      <ellipse cx="80" cy="70" rx="8.5" ry="5" fill="#F4EFE8"/><ellipse cx="120" cy="70" rx="8.5" ry="5" fill="#F4EFE8"/>
+      <ellipse cx="65" cy="104" rx="15" ry="12" fill="#F4EFE8"/><ellipse cx="135" cy="104" rx="15" ry="12" fill="#F4EFE8"/>
+      <ellipse cx="100" cy="109" rx="18" ry="14" fill="#F4EFE8"/>
+      <path d="M80 97 Q79 105 84 113 M120 97 Q121 105 116 113" fill="none" stroke="#A9481F" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <g class="eyes">
+        <circle cx="81" cy="88" r="7.5" fill="#1A1411"/><circle cx="119" cy="88" r="7.5" fill="#1A1411"/>
+        <circle cx="83.6" cy="85.4" r="2.6" fill="#FFFFFF"/><circle cx="121.6" cy="85.4" r="2.6" fill="#FFFFFF"/>
+        <circle cx="79" cy="91.5" r="1.1" fill="#FFFFFF" opacity=".75"/><circle cx="117" cy="91.5" r="1.1" fill="#FFFFFF" opacity=".75"/>
+      </g>
+      <ellipse cx="68" cy="113" rx="6" ry="3.6" fill="#E58C8C" opacity=".38"/><ellipse cx="132" cy="113" rx="6" ry="3.6" fill="#E58C8C" opacity=".38"/>
+      <path d="M93.5 101 C93.5 97.5 106.5 97.5 106.5 101 C106.5 105 102.6 108 100 108 C97.4 108 93.5 105 93.5 101 Z" fill="#1A1411"/>
+      <path d="M100 108 V111 M94 111.5 q3 3.4 6 0 q3 3.4 6 0" fill="none" stroke="#3A2A24" stroke-width="1.5" stroke-linecap="round"/>
+      <g transform="rotate(184 100 152)">
+        <rect x="70" y="134" width="60" height="38" rx="3" fill="#F3EEDF" stroke="#0E6B4F" stroke-width="1.6"/>
+        <path d="M90 134 V172 M110 134 V172" stroke="#0E6B4F" stroke-width="1" opacity=".35"/>
+        <path d="M76 164 C84 152 94 162 100 150 S114 142 122 146" fill="none" stroke="#0E6B4F" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <path d="M118 141 L125 148 M125 141 L118 148" stroke="#C8553D" stroke-width="2" stroke-linecap="round"/>
+        <text x="75" y="145" font-family="IBM Plex Mono, monospace" font-size="8" fill="#0E6B4F">N</text>
+      </g>
+      <ellipse cx="68" cy="152" rx="9" ry="13" transform="rotate(20 68 152)" fill="#2E1E19"/>
+      <ellipse cx="132" cy="152" rx="9" ry="13" transform="rotate(-20 132 152)" fill="#2E1E19"/>
+    </g>
+  </svg>
   <span class="code">404</span>
   <h1>We couldn't find that page</h1>
   <a class="btn" href="/">Back to the homepage</a>
