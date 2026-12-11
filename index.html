@@ -439,7 +439,7 @@ td .s{display:block;font-size:13px;color:var(--ink-soft)}
 .num{font-family:var(--mono);font-weight:500;white-space:nowrap;font-size:15px}
 td.neg{color:var(--neg)}
 tfoot td{border:0;padding-top:18px;color:var(--ink-soft)}
-.total{font-family:Marcellus,serif;font-size:clamp(28px,3.4vw,38px);color:var(--ink);white-space:nowrap}
+.total{font-family:Marcellus,serif;font-size:clamp(24px,2.8vw,32px);color:var(--ink);white-space:nowrap}
 tr.trip{cursor:pointer}
 tr.trip td:first-child::before{content:"+";display:inline-block;width:18px;color:var(--emerald);font-weight:600}
 tr.trip.open td:first-child::before{content:"–"}
@@ -781,7 +781,7 @@ const R={
   const body=G.map(([k,nm],i)=>{const a=ACC.filter(x=>x[3]===k),s=a.reduce((p,x)=>p+x[2],0),g=s/RATE[k]*RATE[c];t+=g;
    return`<tr class="trip" tabindex="0" data-i="${i}"><td>${nm}<span class="s">${a.length} account${a.length>1?'s':''}</span></td><td class="r hide-sm">${N(money(s,k))}</td><td class="r">${N(money(g,c))}</td></tr>`+
    a.map(([n,,v])=>`<tr class="leg" data-p="${i}" hidden><td>${n}</td><td class="r hide-sm${v<0?' neg':''}">${sm(money(v,k))}</td><td class="r${v<0?' neg':''}">${sm(money(v/RATE[k]*RATE[c],c))}</td></tr>`).join('')}).join('');
-  return[head([['Currency'],['Held','r hide-sm'],['In '+c,'r']]),body,`<tr><td>Net worth</td><td class="hide-sm"></td><td class="r total">${money(t,c)}</td></tr>`]},
+  return[head([['Currency'],['Held','r hide-sm'],['In '+c,'r']]),body,`<tr><td>Net worth</td><td class="r total hide-sm" colspan="2">${money(t,c)}</td><td class="r total sm-cell">${money(t,c)}</td></tr>`]},
  days(v){const d=DAYS[v];let sum=0;const body=d.r.map(([n,s,x])=>{sum+=x;return`<tr><td>${n}<span class="s">${s}</span></td><td class="r">${N(x)}</td><td class="r hide-sm">${N(Math.round(x/d.lim*100)+'%')}</td></tr>`}).join('');
   const [fl,fv]=v==='sch'?['Used of 90',sum+' / 90']:['Days left before UK residency',183-d.r[0][2]];
   const foot=`<tr><td>${fl}</td><td class="r total hide-sm" colspan="2">${fv}</td><td class="r total sm-cell">${fv}</td></tr>`;
