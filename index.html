@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
   :root {
     --pearl: #FBFBF9;
@@ -137,6 +138,7 @@
     transition: border-color 0.2s ease;
     appearance: none; -webkit-appearance: none;
   }
+  .w-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .waitlist select:focus-visible { border-color: var(--emerald); }
 .waitlist select:invalid { color: var(--ink-soft); }
   .w-custom { display: none; }
@@ -525,6 +527,8 @@ td .s{white-space:normal}
           <option>Something else</option>
         </select>
         <input type="text" class="w-custom" placeholder="Tell us what you're looking to solve" aria-label="Custom interest">
+        <input type="text" class="w-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div id="cf-turnstile"></div>
         <button type="submit">Join the waitlist</button>
       </form>
       <div class="waitlist-done">You're on the list. See you at launch.</div>
@@ -578,7 +582,6 @@ td .s{white-space:normal}
 </footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   // ---- Build the six-segment wheel ----
   (function () {
@@ -685,14 +688,30 @@ td .s{white-space:normal}
     update();
   })();
 
-  // ---- Waitlist: live Supabase insert ----
+  // ---- Waitlist: signup via edge function (Turnstile-verified) ----
   (function () {
     var SUPABASE_URL = 'https://rciytmpciefycswhvzaj.supabase.co';
     var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJjaXl0bXBjaWVmeWNzd2h2emFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMyNzYyMTIsImV4cCI6MjA5ODg1MjIxMn0.uhoEEL5zQNrQnR2yqTMpJjlprLkkSzkNabNrSeDwVM8';
+    var TURNSTILE_SITE_KEY = '0x4AAAAAAGt5UgYslXV4YYeV';
 
-var client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    var turnstileToken = '';
+    var turnstileWidgetId = null;
 
-document.querySelectorAll('.waitlist').forEach(function (form) {
+    function renderTurnstile() {
+      if (window.turnstile && turnstileWidgetId === null) {
+        turnstileWidgetId = turnstile.render('#cf-turnstile', {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: function (token) { turnstileToken = token; },
+          'error-callback': function () { turnstileToken = ''; },
+          'expired-callback': function () { turnstileToken = ''; }
+        });
+      } else if (!window.turnstile) {
+        setTimeout(renderTurnstile, 200);
+      }
+    }
+    renderTurnstile();
+
+    document.querySelectorAll('.waitlist').forEach(function (form) {
       var interestSelect = form.querySelector('.w-interest');
       if (interestSelect) {
         interestSelect.addEventListener('change', function (ev) {
@@ -710,25 +729,59 @@ document.querySelectorAll('.waitlist').forEach(function (form) {
         e.preventDefault();
         var input = form.querySelector('input[type="email"]');
         var button = form.querySelector('button');
-var email = input.value.trim().toLowerCase();
+        var email = input.value.trim().toLowerCase();
         if (!email) return;
-var name = (form.querySelector('.w-name') || {}).value || '';
+        var name = (form.querySelector('.w-name') || {}).value || '';
         var interestSelect = form.querySelector('.w-interest');
         var interestCustom = form.querySelector('.w-custom');
         var interest = interestSelect.value === 'Something else' ? (interestCustom.value || 'Custom (no text)') : interestSelect.value;
+        var honeypot = (form.querySelector('.w-hp') || {}).value || '';
+
+        if (!turnstileToken) {
+          alert('Still verifying, please try again in a moment.');
+          return;
+        }
 
         button.disabled = true;
         button.textContent = 'Joining\u2026';
 
-var result = await client.from('waitlist').insert({ email: email, name: name.trim(), interest: interest || null });
-        if (!result.error || result.error.code === '23505') {
-          form.style.display = 'none';
-          form.nextElementSibling.style.display = 'block';
-        } else {
+        try {
+          var resp = await fetch(SUPABASE_URL + '/functions/v1/waitlist-signup', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: 'Bearer ' + SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({
+              email: email,
+              name: name.trim(),
+              interest: interest || null,
+              turnstileToken: turnstileToken,
+              website: honeypot
+            })
+          });
+          var result = await resp.json();
+
+          if (resp.ok && result.ok) {
+            form.style.display = 'none';
+            form.nextElementSibling.style.display = 'block';
+          } else {
+            button.disabled = false;
+            button.textContent = 'Join the waitlist';
+            alert(result.error || 'Something went wrong, please try again.');
+            console.error('Waitlist signup failed:', result);
+          }
+        } catch (err) {
           button.disabled = false;
           button.textContent = 'Join the waitlist';
           alert('Something went wrong, please try again.');
-          console.error('Waitlist insert failed:', result.error);
+          console.error('Waitlist signup failed:', err);
+        } finally {
+          if (turnstileWidgetId !== null && window.turnstile) {
+            turnstile.reset(turnstileWidgetId);
+          }
+          turnstileToken = '';
         }
       });
     });
